@@ -1,17 +1,19 @@
-
 PROJECT_NAME           = "PriceLab"
-PROJECT_BRIEF          = "Financial Asset Analyzer"
+PROJECT_NUMBER         = 0.2
+PROJECT_BRIEF          = "Количественный анализ исторических цен"
+OUTPUT_LANGUAGE        = Russian
+DOXYFILE_ENCODING      = UTF-8
+INPUT_ENCODING         = UTF-8
 
 OUTPUT_DIRECTORY       = build/docs
-
 INPUT                  = include README.md
 RECURSIVE              = YES
 EXTRACT_ALL            = YES
+MARKDOWN_SUPPORT       = YES
+USE_MDFILE_AS_MAINPAGE = README.md
 
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
 GENERATE_LATEX         = NO
-
-USE_MDFILE_AS_MAINPAGE = README.md
 
 QUIET                  = YES
