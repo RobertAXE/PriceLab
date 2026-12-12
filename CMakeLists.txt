@@ -13,6 +13,10 @@ add_library(pricelab_core
 
 target_include_directories(pricelab_core PUBLIC include)
 
+# CSV input
+add_library(pricelab_data src/csv_reader.cpp)
+target_include_directories(pricelab_data PUBLIC include)
+
 # Main application
 add_executable(pricelab src/main.cpp)
 target_link_libraries(pricelab PRIVATE pricelab_core)
@@ -32,10 +36,14 @@ FetchContent_MakeAvailable(googletest)
 # Unit tests
 enable_testing()
 
-add_executable(pricelab_tests tests/test_analysis.cpp)
+add_executable(pricelab_tests
+    tests/test_analysis.cpp
+    tests/test_csv_reader.cpp
+)
 
 target_link_libraries(pricelab_tests PRIVATE
     pricelab_core
+    pricelab_data
     GTest::gtest_main
 )
 
